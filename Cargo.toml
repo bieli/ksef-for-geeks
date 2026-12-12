@@ -1,6 +1,6 @@
 [package]
 name = "ksef-for-geeks"
-version = "0.1.0"
+version = "1.0.1"
 edition = "2024"
 rust-version = "1.89"
 description = "KSeF For Geeks - a terminal client for KSeF 2.0, the Polish National e-Invoice System"
@@ -9,7 +9,7 @@ repository = "https://github.com/bieli/ksef-for-geeks"
 readme = "README.md"
 keywords = ["ksef", "e-invoice", "faktura", "tui", "ratatui"]
 categories = ["command-line-utilities", "finance"]
-exclude = [".github/", "deny.toml"]
+exclude = [".github/", "deny.toml", "docs/"]
 
 [lib]
 name = "ksef_for_geeks"

@@ -7,18 +7,7 @@ manage tokens and permissions, without leaving the keyboard.
 Built with [`ksef-rs`](https://crates.io/crates/ksef-rs) and
 [Ratatui](https://ratatui.rs).
 
-```text
- KSeF For Geeks   TEST  8252504603 sandbox Sandbox Sp. z o.o. · Owner
-  1 Invoices  2 Send  3 Sessions  4 Tokens  5 Permissions  6 Account  7 Log
-  Received   Issued   Third party   Authorised
-╭ 2026-11-12 → now  KSeF at 15:03:53 ──────────────────────────────────────────╮
-│   Issued     Seller                 Number         Type            Gross     │
-│   2026-12-12 Fikcyjny Dostawca S.A. FV/3/2026      VAT          1 296.37 PLN │
-│ ● 2026-12-12 Fikcyjny Dostawca S.A. FV/2/2026      VAT          1 105.77 PLN │
-│ ● 2026-12-12 Fikcyjny Dostawca S.A. FV/1/2026      VAT          1 313.03 PLN │
-╰ Σ 3 715.17 PLN · sort: newest · searches 2/20 per hour ───────────────── 1/3 ╯
- ? help  Enter read  ←→ role  f search KSeF  / filter  S sync  o sort  e CSV
-```
+![List of received invoices: seller, number, type and gross amount, with a dot next to those not downloaded yet](docs/screenshots/invoices.png)
 
 > Independent open-source project, not affiliated with the Polish Ministry of
 > Finance. Try it on TEST before you point it at production.
@@ -50,6 +39,26 @@ The app reads the permissions of your session from its access token. Tabs you
 have no access to are crossed out and say what is missing.
 
 Press `?` for all keys.
+
+## Screenshots
+
+All taken in sandbox mode on KSeF TEST, with fictitious companies and invoices.
+
+**Read an invoice**, checked against the hash in KSeF:
+
+![Readable view of an FA(3) invoice with seller, buyer, items, VAT and payment details](docs/screenshots/reader.png)
+
+**Verify it in KSeF** by scanning the QR code:
+
+![QR code with the KSeF verification link on top of the invoice](docs/screenshots/qr.png)
+
+**Send a directory of invoices** and see why KSeF rejected one:
+
+![Result of sending: accepted invoices with KSeF numbers and one rejected because of a wrong seller NIP](docs/screenshots/send.png)
+
+**Grant permissions**, for example to an accounting office:
+
+![Form that grants InvoiceRead and InvoiceWrite to a company](docs/screenshots/permissions.png)
 
 ## Logging in
 
