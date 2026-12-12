@@ -5,9 +5,11 @@ edition = "2024"
 rust-version = "1.89"
 description = "KSeF For Geeks - a terminal client for KSeF 2.0, the Polish National e-Invoice System"
 license = "Apache-2.0"
+repository = "https://github.com/bieli/ksef-for-geeks"
 readme = "README.md"
 keywords = ["ksef", "e-invoice", "faktura", "tui", "ratatui"]
 categories = ["command-line-utilities", "finance"]
+exclude = [".github/", "deny.toml"]
 
 [lib]
 name = "ksef_for_geeks"

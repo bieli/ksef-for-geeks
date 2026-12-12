@@ -135,6 +135,14 @@ cargo test --test live_sandbox -- --ignored --nocapture     # real KSeF TEST, no
 The UI is a state machine without I/O (`app`: keys and events in, commands out),
 `ui` draws it, and `backend` is the only module that talks to KSeF.
 
+### Releasing
+
+1. Move the `Unreleased` entries in `CHANGELOG.md` to a new `## [X.Y.Z] - date` section and set `version` in `Cargo.toml` (and `Cargo.lock`).
+2. Get the commit onto `main`, then `git tag vX.Y.Z && git push origin vX.Y.Z`.
+3. The `Release` workflow checks the tag, the changelog, fmt, clippy and tests, then publishes to crates.io and creates the GitHub release.
+
+Credentials for crates.io are described at the top of `.github/workflows/release.yml`.
+
 ## License
 
 Apache-2.0

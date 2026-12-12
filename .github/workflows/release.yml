@@ -1,0 +1,133 @@
+name: Release
+
+# Push a tag like `v0.2.0` (matching `version` in Cargo.toml, on a commit that
+# is already on main) to publish the crate to crates.io and create a GitHub
+# release with the CHANGELOG entry.
+#
+# Authentication to crates.io, pick one:
+#   * API token: store it as the secret CRATES_TOKEN, either in the GitHub
+#     environment `crates-io` (recommended, only the publish job can read it)
+#     or as a repository secret. The first release needs the `publish-new`
+#     scope, later ones only `publish-update`.
+#   * Trusted Publishing (no long-lived secret, available once the crate
+#     exists): configure it on crates.io for this repository, workflow
+#     `release.yml` and environment `crates-io`, then set the repository
+#     variable CRATES_IO_TRUSTED_PUBLISHING=true.
+#
+# Publishing cannot be undone, and it makes the source public even while this
+# repository is private. Therefore actions are pinned to commits here and the
+# credentials are visible only to the steps that need them.
+
+on:
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # the next step needs the history of main
+          persist-credentials: false
+      - name: Tagged commit is on main
+        run: |
+          if ! git merge-base --is-ancestor HEAD origin/main; then
+            echo "::error::${GITHUB_REF_NAME} points to a commit that is not on main"
+            exit 1
+          fi
+      - name: Install Rust
+        run: |
+          rustup toolchain install stable --profile minimal --component clippy,rustfmt
+          rustup default stable
+      - name: Tag matches Cargo.toml version
+        run: |
+          version=$(cargo metadata --no-deps --format-version 1 | jq -r '.packages[] | select(.name=="ksef-for-geeks") | .version')
+          if [ "v${version}" != "${GITHUB_REF_NAME}" ]; then
+            echo "::error::tag ${GITHUB_REF_NAME} does not match Cargo.toml version ${version}"
+            exit 1
+          fi
+      - name: CHANGELOG has an entry for this version
+        run: |
+          if ! grep -qF "## [${GITHUB_REF_NAME#v}]" CHANGELOG.md; then
+            echo "::error::CHANGELOG.md has no section for ${GITHUB_REF_NAME#v}"
+            exit 1
+          fi
+      - run: cargo fmt --all --check
+      - run: cargo clippy --all-targets --locked -- -D warnings
+      - run: cargo test --locked
+      # Builds the packaged crate, so the publish job does not have to.
+      - run: cargo publish --dry-run --locked
+
+  publish:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: crates-io
+      url: https://crates.io/crates/ksef-for-geeks
+    permissions:
+      contents: read
+      id-token: write # Trusted Publishing
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Rust
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+      - name: Authenticate with crates.io (Trusted Publishing)
+        if: vars.CRATES_IO_TRUSTED_PUBLISHING == 'true'
+        id: auth
+        uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9 # v1.0.6
+      - name: Publish
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token || secrets.CRATES_TOKEN }}
+        run: |
+          if [ -z "$CARGO_REGISTRY_TOKEN" ]; then
+            echo "::error::no crates.io token: add the secret CRATES_TOKEN to the environment 'crates-io' or to the repository"
+            exit 1
+          fi
+          # --no-verify: the verify job has already built the package. Building
+          # it here would run the build scripts of all dependencies with the token.
+          cargo publish --locked --no-verify
+
+  github-release:
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Extract release notes
+        run: |
+          awk -v heading="## [${GITHUB_REF_NAME#v}]" '
+            index($0, heading) == 1 {on=1; next}
+            on && /^## \[/ {exit}
+            on {print}
+          ' CHANGELOG.md > release-notes.md
+          cat release-notes.md
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          flags=()
+          # A version like 1.0.0-rc.1 is a pre-release.
+          case "$GITHUB_REF_NAME" in *-*) flags+=(--prerelease) ;; esac
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "KSeF For Geeks $GITHUB_REF_NAME" \
+            --notes-file release-notes.md "${flags[@]}"
