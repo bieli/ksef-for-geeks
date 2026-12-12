@@ -6,6 +6,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-12
+
+Documentation only; the application is the same as in 1.0.1.
+
+### Added
+- Polish documentation in `README.pl.md`.
+- README: the `cargo install` command and badges.
+
 ## [1.0.1] - 2026-12-12
 
 Initial release: a terminal client for KSeF 2.0, built on [`ksef-rs`](https://crates.io/crates/ksef-rs) 1.0 and Ratatui.
