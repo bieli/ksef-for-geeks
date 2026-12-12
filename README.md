@@ -1,5 +1,12 @@
 # KSeF For Geeks
 
+[![crates.io](https://img.shields.io/crates/v/ksef-for-geeks.svg)](https://crates.io/crates/ksef-for-geeks)
+[![docs.rs](https://docs.rs/ksef-for-geeks/badge.svg)](https://docs.rs/ksef-for-geeks)
+[![CI](https://github.com/bieli/ksef-for-geeks/actions/workflows/ci.yml/badge.svg)](https://github.com/bieli/ksef-for-geeks/actions/workflows/ci.yml)
+[![Live tests](https://github.com/bieli/ksef-for-geeks/actions/workflows/live-tests.yml/badge.svg)](https://github.com/bieli/ksef-for-geeks/actions/workflows/live-tests.yml)
+![MSRV](https://img.shields.io/badge/MSRV-1.89-blue)
+![License](https://img.shields.io/crates/l/ksef-for-geeks.svg)
+
 A terminal client for **KSeF 2.0**, the Polish National e-Invoice System
 (*Krajowy System e-Faktur*). Receive, read, archive and send invoices, and
 manage tokens and permissions, without leaving the keyboard.
