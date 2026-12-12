@@ -12,16 +12,26 @@ Built with [`ksef-rs`](https://crates.io/crates/ksef-rs) and
 > Independent open-source project, not affiliated with the Polish Ministry of
 > Finance. Try it on TEST before you point it at production.
 
+## Install
+
+With [Rust](https://rustup.rs) 1.89 or newer:
+
+```bash
+cargo install ksef-for-geeks --locked
+```
+
 ## Try it now
 
 No account, token or certificate needed:
 
 ```bash
-cargo run --release -- --sandbox
+ksef-for-geeks --sandbox
 ```
 
 This creates a random company in the public KSeF **TEST** environment, logs in
 with a self-signed seal and sends itself a few fictitious invoices.
+
+From a clone of this repository, use `cargo run --release -- --sandbox`.
 
 ## What it does
 
