@@ -1,0 +1,48 @@
+[package]
+name = "ksef-for-geeks"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+description = "KSeF For Geeks - a terminal client for KSeF 2.0, the Polish National e-Invoice System"
+license = "Apache-2.0"
+readme = "README.md"
+keywords = ["ksef", "e-invoice", "faktura", "tui", "ratatui"]
+categories = ["command-line-utilities", "finance"]
+
+[lib]
+name = "ksef_for_geeks"
+
+[[bin]]
+name = "ksef-for-geeks"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+base64 = "0.23"
+clap = { version = "4", features = ["derive", "env"] }
+directories = "6"
+jiff = "1"
+ksef-rs = "1"
+qrcode = { version = "0.15", default-features = false }
+ratatui = "0.30"
+rcgen = { version = "0.14", default-features = false, features = ["ring", "pem"] }
+roxmltree = "0.21"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync", "time", "process"] }
+toml = "1"
+unicode-width = "0.2"
+zeroize = "1"
+zip = { version = "9", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+
+[dev-dependencies]
+rqrr = { version = "0.10", default-features = false }
+tempfile = "3"
+wiremock = "0.6"
+
+[lints.rust]
+unsafe_code = "forbid"
+rust_2018_idioms = { level = "warn", priority = -1 }
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
