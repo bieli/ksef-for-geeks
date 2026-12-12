@@ -7,6 +7,8 @@
 ![MSRV](https://img.shields.io/badge/MSRV-1.89-blue)
 ![License](https://img.shields.io/crates/l/ksef-for-geeks.svg)
 
+**🇵🇱 [Polska wersja dokumentacji → README.pl.md](README.pl.md)**
+
 A terminal client for **KSeF 2.0**, the Polish National e-Invoice System
 (*Krajowy System e-Faktur*). Receive, read, archive and send invoices, and
 manage tokens and permissions, without leaving the keyboard.
